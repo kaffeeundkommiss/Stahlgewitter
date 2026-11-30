@@ -67,6 +67,26 @@ header { display: grid; gap: 10px }
 h1, .h1 { font: 700 clamp(28px, 5vw, 46px)/1 var(--f-display); margin: 0; text-transform: uppercase; text-wrap: balance }
 .lede { margin: 0; max-width: 68ch; color: var(--muted) }
 .evhead { display: grid; gap: 6px; margin-top: 8px }
+/* Kennzahlen-Leiste unter der Einleitung, füllt die Spalte neben dem Porträt */
+.kz { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr);
+  background: var(--panel); border: 1px solid var(--rule); border-top: 3px solid var(--red); border-radius: 3px }
+.kz > li { display: grid; gap: 4px; align-content: start; padding: 12px 14px 13px; min-width: 0 }
+.kz > li + li { border-left: 1px solid var(--rule) }
+.kz-z { display: block; font: 700 30px/1 var(--f-display); letter-spacing: .01em; text-transform: uppercase; color: var(--ink) }
+.kz-t { display: block; font-size: 14px; line-height: 1.4; color: var(--muted) }
+.kz > li.kz-orden { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; align-items: center }
+.kz-orden img { display: block; width: 76px; height: 76px; border-radius: 3px; object-fit: cover; border: 1px solid var(--rule); background: #1b1b1b }
+.kz-orden > span { display: grid; gap: 4px }
+.kz-bild { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted) }
+.kz-bild a { color: var(--ink) }
+@media (max-width: 860px) {
+  .kz { grid-template-columns: minmax(0, 1fr) }
+  .kz > li + li { border-left: 0; border-top: 1px solid var(--rule) }
+  .kz > li { grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 10px 14px }
+  .kz > li.kz-orden { grid-template-columns: 92px minmax(0, 1fr); align-items: center }
+  .kz-orden img { width: 56px; height: 56px }
+  .kz-z { font-size: 24px }
+}
 .evhead .evtitle { font: 700 clamp(26px, 4vw, 36px)/1.05 var(--f-display); text-transform: uppercase; letter-spacing: .01em; margin: 0; text-wrap: balance }
 nav.pages { display: flex; gap: 8px; flex-wrap: wrap }
 nav.pages a { font: 600 14px/1 var(--f-display); letter-spacing: .08em; text-transform: uppercase; color: var(--ink); text-decoration: none;
@@ -183,6 +203,12 @@ ol.srcs li:target { background: var(--red-soft); outline: 6px solid var(--red-so
         <h1 class="evtitle">Verwundungen und Auszeichnungen</h1>
       </div>
       <p class="lede">Jünger wurde zwischen April 1915 und August 1918 sieben Mal so schwer verwundet, dass er die Front verlassen musste. Er stieg vom Kriegsfreiwilligen zum Leutnant und Kompanieführer auf und erhielt 1918 den Pour le Mérite. Viele Tagesdaten sind nur in einer Quelle überliefert oder weichen voneinander ab.</p>
+      <ul class="kz" aria-label="Kennzahlen">
+        <li><span class="kz-z">7</span><span class="kz-t">schwere Verwundungen, April 1915 bis August 1918</span></li>
+        <li><span class="kz-z">Leutnant</span><span class="kz-t">vom Kriegsfreiwilligen zum Leutnant und Kompanieführer</span></li>
+        <li class="kz-orden"><img src="bilder/pour-le-merite.jpg" width="88" height="88" alt="" decoding="async"><span><span class="kz-z">1918</span><span class="kz-t">Pour le Mérite, höchster preußischer Tapferkeitsorden</span></span></li>
+      </ul>
+      <p class="kz-bild">Abbildung: Pour le Mérite, Militärklasse 1914–1918, Tallinner Ordensmuseum. Foto Borodun, CC BY-SA 4.0, zugeschnitten. <a href="quellen-verwundungen.html#f2">Bildnachweis</a></p>
       </div>
       <figure class="evfoto">
         <img src="bilder/juenger-1922.jpg" width="250" height="367" alt="Porträt Ernst Jüngers in Uniform mit Pour le Mérite am Kragen und Eisernem Kreuz auf der Brust, darunter seine Unterschrift" decoding="async">
