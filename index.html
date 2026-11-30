@@ -12,12 +12,12 @@
 <meta property="og:description" content="Animierte Karte vom Weg Ernst Jüngers an der Westfront 1914–1918: Stationen, Verwundungen und Auszeichnungen, je Schritt mit Quellen und Belegstand.">
 <meta property="og:url" content="https://kaffeeundkommiss.github.io/Stahlgewitter/">
 <!-- Vorschau für Linkvorschauen, erzeugt mit werkzeuge/vorschau.js -->
-<meta property="og:image" content="https://kaffeeundkommiss.github.io/Stahlgewitter/vorschau/karte.jpg?v=8d69a0f9">
+<meta property="og:image" content="https://kaffeeundkommiss.github.io/Stahlgewitter/vorschau/karte.jpg?v=d7d0912a">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Ernst Jünger im Ersten Weltkrieg: Erster Weltkrieg">
+<meta property="og:image:alt" content="Ernst Jünger im Ersten Weltkrieg: KI-generierte Illustration (Stoßtrupp im Schützengraben), kein historisches Foto. Kaffee und Kommiss">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kaffeeundkommiss.github.io/Stahlgewitter/vorschau/karte.jpg?v=8d69a0f9">
+<meta name="twitter:image" content="https://kaffeeundkommiss.github.io/Stahlgewitter/vorschau/karte.jpg?v=d7d0912a">
 <meta name="theme-color" content="#23211C" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#12110E" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -81,6 +81,13 @@ nav.pages a:focus-visible { outline: 2px solid var(--red); outline-offset: 2px }
 .logo-plane { fill: var(--red) }
 .logo-text { fill: var(--ink); font: 700 12.5px var(--f-display); letter-spacing: .16em }
 @media (max-width: 560px) { .logo { width: 56px; height: 56px } .brand { gap: 12px } }
+/* Kopfbild der Startseite (KI-Symbolbild mit Schild), Muster der Bullecourt- und Luchmann-Seite */
+.kopfbild { margin: 0 0 6px }
+.kopfbild-rahmen { position: relative; height: clamp(190px, 28vw, 340px); overflow: hidden; background: #24221D; border-bottom: 4px solid var(--red) }
+.kopfbild img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover }
+.kopfbild .ki { position: absolute; top: 10px; right: 10px; padding: 3px 6px 2px; background: rgba(20,18,15,.82); color: #fff; font: 600 11px/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; border-radius: 3px }
+.kopfbild figcaption { margin-top: 6px; font-size: 12.5px; line-height: 1.4; color: var(--muted) }
+.kopfbild figcaption a { color: inherit }
 .eyebrow { font: 600 13px/1 var(--f-display); letter-spacing: .14em; text-transform: uppercase; color: var(--red) }
 h1, .h1 { font: 700 clamp(30px, 5vw, 50px)/1 var(--f-display); letter-spacing: .01em; margin: 0; text-wrap: balance; text-transform: uppercase }
 .lede { margin: 4px 0 0; max-width: 68ch; color: var(--muted) }
@@ -308,6 +315,8 @@ ol.srclist a { color: var(--ink) } ol.srclist li:target { background: var(--red-
 </div></div>
 <main class="wrap" id="inhalt">
   <header>
+    <figure class="kopfbild"><div class="kopfbild-rahmen"><img src="bilder/titelbild.jpg" alt="KI-generierte Illustration: vier deutsche Soldaten mit Stahlhelm in einem Schützengraben, dahinter zerschossenes Gelände mit kahlen Baumstümpfen in der Abenddämmerung" width="1400" height="788" style="object-position:50% 12%"><span class="ki">KI-Bild</span></div>
+      <figcaption>KI-generierte Illustration, kein historisches Foto. Sie soll einen Eindruck von einem Stoßtrupp im Graben geben; Uniformen und Ausrüstung sind nicht genau. Ein zeitgenössisches Foto eines Sturmtrupps steht auf der Seite <a href="sturmtruppen.html">Sturmtruppen</a>.</figcaption></figure>
     <div class="brand">
       <svg class="logo" viewBox="-40 -40 80 80" role="img" aria-label="Logo: Stahlhelm im Kreis">
         <circle r="37" class="logo-ring"/>
