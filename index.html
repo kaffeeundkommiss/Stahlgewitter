@@ -304,6 +304,7 @@ ol.srclist a { color: var(--ink) } ol.srclist li:target { background: var(--red-
 
 </style>
 <link rel="stylesheet" href="bereich.css">
+<style>/* Ziel der Überblendung von der Kachel auf geschichte/erster-weltkrieg/landkrieg/ (Clip, kachel-video.js im Startseiten-Repo), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-juenger){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-juenger),::view-transition-new(kachel-juenger){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
 </head>
 <body>
 <div class="kk-leiste"><div class="kk-in">
@@ -316,7 +317,7 @@ ol.srclist a { color: var(--ink) } ol.srclist li:target { background: var(--red-
 </div></div>
 <main class="wrap" id="inhalt">
   <header>
-    <figure class="kopfbild"><div class="kopfbild-rahmen"><img src="bilder/titelbild.jpg" alt="KI-generierte Illustration: vier deutsche Soldaten mit Stahlhelm in einem Schützengraben, dahinter zerschossenes Gelände mit kahlen Baumstümpfen in der Abenddämmerung" width="1400" height="788" style="object-position:50% 12%"><span class="ki">KI-Bild</span></div>
+    <figure class="kopfbild"><div class="kopfbild-rahmen" style="view-transition-name:kachel-juenger"><img src="bilder/titelbild.jpg" alt="KI-generierte Illustration: vier deutsche Soldaten mit Stahlhelm in einem Schützengraben, dahinter zerschossenes Gelände mit kahlen Baumstümpfen in der Abenddämmerung" width="1400" height="788" style="object-position:50% 12%"><span class="ki">KI-Bild</span></div>
       <figcaption>KI-generierte Illustration, kein historisches Foto. Sie soll einen Eindruck von einem Stoßtrupp im Graben geben; Uniformen und Ausrüstung sind nicht genau. Ein zeitgenössisches Foto eines Sturmtrupps steht auf der Seite <a href="sturmtruppen.html">Sturmtruppen</a>.</figcaption></figure>
     <div class="brand">
       <svg class="logo" viewBox="-40 -40 80 80" role="img" aria-label="Logo: Stahlhelm im Kreis">
