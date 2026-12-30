@@ -253,7 +253,7 @@ button.primary { background: var(--red); border-color: var(--red); color: #fff; 
 .ruler .prog { position: absolute; left: 0; top: 22px; height: 2px; background: var(--red) }
 .ruler .playhead { position: absolute; top: 10px; width: 4px; height: 26px; margin-left: -2px; background: var(--red); border-radius: 1px; pointer-events: none; box-shadow: 0 0 0 2px var(--panel) }
 .nowdate { font: 500 13px var(--f-mono); color: var(--red); font-variant-numeric: tabular-nums; min-width: 9.5ch }
-.ruler .tick { position: absolute; top: 14px; width: 8px; height: 18px; margin-left: -4px; padding: 0; border: 0; background: none; cursor: pointer }
+.ruler .tick { position: absolute; top: 14px; width: 8px; height: 18px; margin-left: -4px; padding: 0; border: 0; background: none; pointer-events: none }
 .ruler .tick::after { content: ""; position: absolute; left: 2px; top: 4px; width: 4px; height: 10px; background: var(--muted); border-radius: 1px }
 .ruler .tick.visited::after { background: var(--red) }
 .ruler .month { position: absolute; top: 34px; font: 500 11px var(--f-mono); color: var(--muted); transform: translateX(-50%); white-space: nowrap }
@@ -306,6 +306,7 @@ ol.srclist a { color: var(--ink) } ol.srclist li:target { background: var(--red-
 </style>
 <link rel="stylesheet" href="bereich.css">
 <style>/* Ziel der Überblendung von der Kachel auf geschichte/erster-weltkrieg/landkrieg/ (Clip, kachel-video.js im Startseiten-Repo), Startwerte .6 s / .35 s */@view-transition{navigation:auto}::view-transition-group(kachel-juenger){animation-duration:.6s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}::view-transition-old(kachel-juenger),::view-transition-new(kachel-juenger){height:100%;object-fit:cover;overflow:clip}::view-transition-old(root),::view-transition-new(root){animation-duration:.35s}@media (prefers-reduced-motion: reduce){@view-transition{navigation:none}}</style>
+<link rel="stylesheet" href="https://kaffeeundkommiss.github.io/leserfuehrung.css">
 </head>
 <body>
 <div class="kk-leiste"><div class="kk-in">
@@ -757,10 +758,19 @@ for (let y = 1914, m = 6; y < 1918 || m <= 10; m++) {
   if (m === 0 || (y === 1914 && m === 7)) { const l = document.createElement("div"); l.className = "month y"; l.style.left = x + "%"; l.textContent = y; ruler.appendChild(l); }
 }
 const ticks = STEPS.map((s, i) => {
-  const b = document.createElement("button"); b.type = "button"; b.className = "tick"; b.style.left = pos(T[i]) + "%";
-  b.title = `${i + 1}. ${s.dl}: ${s.title}`; b.setAttribute("aria-label", b.title);
-  b.addEventListener("click", () => go(i)); ruler.insertBefore(b, $("playhead")); return b;
+  const b = document.createElement("span"); b.className = "tick"; b.setAttribute("aria-hidden", "true"); b.style.left = pos(T[i]) + "%";
+  b.title = `${i + 1}. ${s.dl}: ${s.title}`;
+  ruler.insertBefore(b, $("playhead")); return b;
 });
+// Phase 4.3: Die ganze Zeitleiste ist die Trefferfläche (Fingertipp springt zum nächstgelegenen Schritt);
+// die Striche sind nur Markierung. Tastatur: Schaltflächen Zurück/Weiter.
+ruler.style.cursor = "pointer";
+ruler.addEventListener("click", e => {
+  const r = ruler.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width * 100;
+  let best = 0, bd = Infinity; ticks.forEach((b, j) => { const d = Math.abs(parseFloat(b.style.left) - x); if (d < bd) { bd = d; best = j; } });
+  go(best);
+});
+
 
 // ---------- Tabelle und Personen ----------
 const chip = u => `<span class="uchip" style="--c:${TRACKS[u].color}">${TRACKS[u].name}</span>`;
@@ -1179,6 +1189,7 @@ vb = targetBox(0); render(0); draw();
   <p><a href="https://kaffeeundkommiss.github.io/">Kaffee und Kommiss</a>: Politik, Sicherheitspolitik und Geschichte mit Quellen. Private, nichtkommerzielle Zusammenstellung, mit KI erstellt (<a href="https://kaffeeundkommiss.github.io/ueber/">Über diese Seite</a>). Fehler gefunden? <a href="https://kaffeeundkommiss.github.io/kontakt/">Bitte mit Quelle melden</a>. <a href="https://kaffeeundkommiss.github.io/kontakt/#impressum">Impressum</a> · <a href="https://kaffeeundkommiss.github.io/kontakt/#datenschutz">Datenschutz</a></p>
 </div></footer>
 <script src="link-teilen.js?v=1" defer></script>
+<script src="https://kaffeeundkommiss.github.io/leserfuehrung.js" defer></script>
 <script src="https://kaffeeundkommiss.github.io/suche.js" defer></script>
 </body>
 </html>
